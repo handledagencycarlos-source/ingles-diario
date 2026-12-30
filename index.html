@@ -42,6 +42,8 @@ nav [aria-current=true]{color:var(--link);font-weight:700}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hero .cta .go{background:#fff;border-color:#fff;color:#15161a;padding-inline:28px}.hero #rev{background:none;border-color:#ffffff80;color:#fff;min-height:50px}
 .board{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px 22px 22px;min-height:236px}
 .board .blk:first-child{margin-top:0}
+.pet{display:flex;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}#pi{flex:none;line-height:0}.pet b{font-size:18px}.pet p{margin:4px 0 0;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.pet svg.ch-ok{animation:flick 2.4s ease-in-out infinite;transform-origin:50% 100%}}@keyframes flick{50%{transform:scale(1.03,.97)}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
 .stats div{padding:20px 12px 18px 0}.stats div+div{border-inline-start:1px solid var(--line);padding-inline-start:16px}
 .stats b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.stats span{color:var(--mute);font-size:14px}
@@ -67,7 +69,7 @@ summary{display:flex;justify-content:space-between;align-items:center;gap:12px;m
 </style>
 <section id="hoy">
 <div class="hero"><div class="wrap"><div><p class="top1" id="lv">Inglés diario</p><h1 id="tt">Cargando tu lección…</h1><p id="ts">Un momento.</p><div class="cta"><button class="go" id="start" disabled>Empezar</button><button id="rev" hidden>Repaso rápido</button></div></div><div class="board" id="bd" aria-label="Estructura de hoy"></div></div></div>
-<div class="wrap"><div class="stats"><div><b id="st">0</b><span id="stt">días de racha</span></div><div><b id="sw">0</b><span>palabras vistas</span></div><div><b id="sg">0 %</b><span>del curso</span></div></div>
+<div class="wrap"><div class="pet"><div id="pi"></div><div><b id="pt"></b><p id="pp"></p></div></div><div class="stats"><div><b id="st">0</b><span id="stt">días de racha</span></div><div><b id="sw">0</b><span>palabras vistas</span></div><div><b id="sg">0 %</b><span>del curso</span></div></div>
 <h2 class="sec">Plan de hoy</h2><ul class="list" id="h1"></ul><div class="week" id="wk"></div><div id="ls"></div></div>
 </section>
 
@@ -274,8 +276,18 @@ addEventListener("keydown",e=>{if(!S||e.ctrlKey||e.metaKey||e.altKey||e.target.t
 /* pantallas */
 for(const i of["p1","h1"])$(i).onclick=e=>{const b=e.target.closest("[data-k]");if(b&&ready)run(b.dataset.k)};
 function streak(){const d=new Set(P.days);let n=0,o=d.has(day())?0:-1;while(d.has(day(o-n)))n++;return n}
+/* Chispa: la mascota de la racha. Se apaga si pasa un día entero sin estudiar */
+function chispa(st,k){const big=k>=30?1.12:k>=7?1:.86,dead=st=="dead",body=dead?"#9a9890":st=="wait"?"#f2a93b":"#ff7a3d";
+ const eyes=dead?'<path d="M38 60l10 10M48 60l-10 10M62 60l10 10M72 60l-10 10"/>':st=="egg"?"":st=="wait"?'<path d="M37 64h12M61 64h12"/>':'<circle cx="43" cy="64" r="5" fill="#1b1b1f" stroke="none"/><circle cx="67" cy="64" r="5" fill="#1b1b1f" stroke="none"/>';
+ const mouth=dead?'<path d="M46 86q9-7 18 0"/>':st=="egg"?"":st=="wait"?'<circle cx="55" cy="83" r="4"/>':'<path d="M44 78q11 12 22 0"/>';
+ const shape=st=="egg"?'<ellipse cx="55" cy="70" rx="29" ry="36" fill="#f3e3c3"/><path d="M29 68l11 8 10-9 10 9 11-8 10 6" fill="none" stroke="#c9a96a" stroke-width="3"/>':dead?`<path d="M18 104q4-42 37-48 33 6 37 48z" fill="${body}"/>`:`<path d="M55 10c6 18 34 30 34 60a34 34 0 0 1-68 0c0-16 9-25 16-32 1 9 5 13 9 14-2-18 2-31 9-42z" fill="${body}"/><ellipse cx="55" cy="80" rx="22" ry="20" fill="#ffd166"/>`;
+ return`<svg viewBox="0 0 110 112" width="96" height="98" class="ch-${st}" role="img" aria-label="Chispa, ${{egg:"sin nacer",ok:"contenta",wait:"esperándote",dead:"apagada"}[st]}"><g transform="translate(55 106) scale(${dead||st=="egg"?1:big}) translate(-55 -106)">${shape}<g stroke="#1b1b1f" stroke-width="3.5" stroke-linecap="round" fill="none" ${dead?'transform="translate(0 9)"':""}>${eyes}${mouth}</g></g>${dead?'<path d="M55 46q-9-9 0-18t0-18" fill="none" stroke="#b6b4ac" stroke-width="3" stroke-linecap="round"/>':""}</svg>`}
+function pet(){const k=streak(),st=!P.days.length?"egg":!k?"dead":P.days.includes(day())?"ok":"wait",d=k==1?"día":"días";
+ $("pi").innerHTML=chispa(st,k);
+ $("pt").textContent={egg:"Chispa está por nacer",ok:`Chispa está encendida: ${k} ${d}`,wait:`Chispa te está esperando: ${k} ${d}`,dead:"Chispa se ha apagado"}[st];
+ $("pp").textContent={egg:"Termina tu primera sesión y nace.",ok:k<7?"Vuelve mañana. A los 7 días crece.":k<30?"Ya ha crecido. A los 30 días se hace enorme.":"Está al máximo. No la dejes apagarse.",wait:"Haz una sesión antes de medianoche o se apaga.",dead:"Pasó un día entero sin estudiar. Termina una sesión y nace otra."}[st]}
 const UN=[["Bases",0,4],["Presente",4,8],["Pasado",8,10],["Obligación, futuro y lugar",10,13],["Comparar y contar experiencias",13,16],["A tu medida",16,1e9]];
-function home(){const t=day(),n=next(),dn=P.days.includes(t),k=streak(),l=lesson(n);$("st").textContent=k;$("stt").textContent=(k==1?"día":"días")+" de racha";$("sw").textContent=Object.keys(P.words).length;$("sg").textContent=Math.min(100,Math.round(L.filter((_,i)=>P.done[i]).length/L.length*100))+" %";
+function home(){pet();const t=day(),n=next(),dn=P.days.includes(t),k=streak(),l=lesson(n);$("st").textContent=k;$("stt").textContent=(k==1?"día":"días")+" de racha";$("sw").textContent=Object.keys(P.words).length;$("sg").textContent=Math.min(100,Math.round(L.filter((_,i)=>P.done[i]).length/L.length*100))+" %";
  const wd=(new Date().getDay()+6)%7;$("wk").innerHTML=[..."LMXJVSD"].map((c,i)=>`<div class="${P.days.includes(day(i-wd))?"on":""} ${i==wd?"hoy":""}"><i></i>${c}</div>`).join("");
  if(ready){const du=due().length;$("lv").textContent=n<L.length?`${dn?"Siguiente, lección":"Lección"} ${n+1} de ${L.length}`:`Lección ${n+1}`;$("tt").textContent=l?l.g.t:"Tu próxima lección, a medida";$("ts").textContent=half()?"La tienes a medias: sigues donde lo dejaste.":l?`${l.w.length} palabras nuevas${du?` y ${du} para repasar`:""}. Unos 10 minutos.`:ai?"Se prepara con tus fallos y las palabras que ya sabes.":"Haz un repaso mientras tanto.";$("start").textContent=l?(dn?"Adelantar lección":"Empezar"):"Crear mi lección";$("start").disabled=!l&&!ai;$("rev").hidden=!Object.keys(P.words).length;$("h1").innerHTML=thtml();
  const tk=tasks().find(x=>!x.ok&&x.can);if(tk&&tk.k!="l"){$("lv").textContent="Plan de hoy";$("tt").textContent=tk.n;$("ts").textContent=`${tk.d}. Unos ${tk.m} minutos.`;$("start").textContent="Empezar";$("start").disabled=false}else if(!tk){$("lv").textContent="Plan de hoy completado. Siguiente:"}
