@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Inglés diario</title>
-<meta name="claude:search" content="App para aprender inglés en 10 minutos al día, pensada para hispanohablantes de nivel A1-A2. Cada lección trae vocabulario con dibujos, gramática en bloques de colores, ejercicios, escucha y repaso espaciado de fallos. Incluye escucha con diálogos y dictado, test de nivel, plan de estudio diario y semanal, examen de los domingos, racha, vocabulario, apuntes de gramática para practicar por temas, dudas propias y conversación con un profesor. Diseño sobrio en azul cobalto y blanco, con frases en bloques de colores. Parecida a un curso de idiomas por lecciones o tarjetas de memoria.">
+<meta name="claude:search" content="App para aprender inglés en 10 minutos al día, pensada para hispanohablantes de nivel A1-A2. Cada lección trae vocabulario con dibujos, gramática en bloques de colores, ejercicios, escucha y repaso espaciado de fallos. Incluye speaking, escucha con diálogos y dictado, test de nivel, plan de estudio diario y semanal, examen de los domingos, racha, vocabulario, apuntes de gramática para practicar por temas, dudas propias y conversación con un profesor. Diseño sobrio en azul cobalto y blanco, con frases en bloques de colores. Parecida a un curso de idiomas por lecciones o tarjetas de memoria.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
 <style>
@@ -31,7 +31,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #app:not([hidden]){min-height:100%;display:flex;flex-direction:column}#app>section{flex:1}
 nav{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
 nav .wrap{display:flex;padding:4px 6px;align-items:center}
-nav button{flex:1 1 auto;border:0;padding:6px 2px;font-size:13px;font-weight:500;display:grid;justify-items:center;gap:2px;color:var(--mute);background:none}
+nav button{flex:1 1 0;min-width:0;border:0;padding:6px 0;font-size:11px;font-weight:500;display:grid;justify-items:center;gap:2px;color:var(--mute);background:none}
 nav [aria-current=true]{color:var(--link);font-weight:700}
 .brand{display:none;font-weight:800;font-size:19px;letter-spacing:-.03em}
 @media(min-width:760px){nav{order:-1;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line)}nav .wrap{gap:4px;padding:8px 20px}.brand{display:block;margin-inline-end:auto}nav button{flex:none;display:flex;gap:8px;align-items:center;padding:8px 13px;font-size:15px}nav [aria-current=true]{background:var(--soft)}}
@@ -42,6 +42,7 @@ nav [aria-current=true]{color:var(--link);font-weight:700}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hero .cta .go{background:#fff;border-color:#fff;color:#15161a;padding-inline:28px}.hero #rev{background:none;border-color:#ffffff80;color:#fff;min-height:50px}
 .board{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px 22px 22px;min-height:236px}
 .board .blk:first-child{margin-top:0}
+#pl{display:block;width:100%;min-height:44px}#pl[hidden]{display:none}
 .pet{display:flex;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}#pi{flex:none;line-height:0}.pet b{font-size:18px}.pet p{margin:4px 0 0;color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){.pet svg.ch-ok{animation:flick 2.4s ease-in-out infinite;transform-origin:50% 100%}}@keyframes flick{50%{transform:scale(1.03,.97)}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
@@ -73,13 +74,13 @@ summary{display:flex;justify-content:space-between;align-items:center;gap:12px;m
 <h2 class="sec">Plan de hoy</h2><ul class="list" id="h1"></ul><div class="week" id="wk"></div><div id="ls"></div></div>
 </section>
 
-<section id="plan" hidden><div class="wrap pad"><h2>Tu plan</h2><p class="mute">Lo imprescindible son 10 minutos. Con 5 de escucha y 5 de refuerzo, 20, y se nota. Si te saltas un día, las fechas se recalculan solas.</p>
+<section id="plan" hidden><div class="wrap pad"><h2>Tu plan</h2><p class="mute">Lo imprescindible son 10 minutos. Con 5 de escucha, 5 de hablar y 5 de refuerzo, 25, y se nota. Si te saltas un día, las fechas se recalculan solas.</p>
 <h3 class="sec">Hoy</h3><ul class="list" id="p1"></ul><h3 class="sec">Esta semana</h3><ul class="list" id="p2"></ul><h3 class="sec">Hasta dónde llegas</h3><p class="mute">A una lección al día, de lunes a sábado.</p><ul class="list" id="p3"></ul>
 <h3 class="sec">Tus exámenes</h3><ul class="list" id="p4"></ul><button id="rt" style="width:100%">Hacer el test de nivel</button><h3 class="sec">Para avanzar rápido</h3><ol class="steps"><li><b>Primero la lección, siempre.</b> Mejor 10 minutos cada día que una hora el domingo.</li><li><b>Escribe antes de mirar.</b> Lo que sacas tú de la cabeza se te queda; lo que solo lees, no.</li><li><b>Usa las palabras el mismo día.</b> Inventa tres frases sobre ti con las palabras nuevas.</li><li><b>Apunta tus dudas.</b> Cada palabra que no recuerdes, a Dudas: volverá en el repaso.</li></ol></div></section>
 
 <section id="escucha" hidden><div class="wrap pad"><h2>Escucha</h2><p class="mute">Cinco minutos al día. Sube el volumen y quita el modo silencio.</p><p class="note" id="noaud" hidden>Aquí no hay audio. Abre la app en el navegador del móvil.</p>
 <p style="margin-top:18px">Hoy toca: <b id="eh"></b></p><div class="chips"><button class="go" id="ego">Sesión de hoy</button><button id="edi">Solo dictado</button><button id="eso">Sonidos y números</button></div>
-<h3 class="sec">Diálogos</h3><ul class="list" id="el"></ul><div id="talkbox" hidden><h3 class="sec">Conversación</h3><p class="mute">Habla con el profesor en una situación real.</p><div class="chips"><button id="tk">Abrir conversación</button></div></div></div></section>
+<h3 class="sec">Diálogos</h3><ul class="list" id="el"></ul></div></section>
 
 <section id="dudas" hidden><div class="wrap pad"><h2>Mis dudas</h2><p class="mute">Lo que no sabes o no recuerdas. Entra solo en tus próximas lecciones.</p>
 <form class="f" id="df"><input id="di" aria-label="Tu duda" placeholder="¿Cómo se dice «resaca»?" autocomplete="off"><input id="de" aria-label="Qué significa" placeholder="Qué significa" autocomplete="off" hidden><button class="go" id="db2">Preguntar</button></form>
@@ -89,8 +90,9 @@ summary{display:flex;justify-content:space-between;align-items:center;gap:12px;m
 
 <section id="gramatica" hidden><div class="wrap pad"><h2>Gramática</h2><p class="mute">Tus apuntes, con su truco y su error típico. Se abre un tema nuevo con cada lección.</p><ul class="list" id="gl"></ul></div></section>
 
-<section id="hablar" hidden><div class="wrap pad"><h2>Conversación</h2><p class="mute">Elige una situación y contesta en inglés. Te corrijo sobre la marcha.</p><div class="chips" id="sc"></div><div id="ch" aria-live="polite"></div>
-<form class="f" id="cf" hidden><input id="ci" aria-label="Tu respuesta en inglés" placeholder="Write in English" autocomplete="off"><button type="button" id="cm" hidden>Hablar</button><button class="go">Enviar</button></form></div></section>
+<section id="hablar" hidden><div class="wrap pad"><h2>Hablar</h2><p class="mute">Cinco minutos en voz alta. Aunque estés solo, dilo fuerte y claro.</p>
+<div class="chips"><button class="go" id="hgo">Sesión de hoy</button><button id="hrep">Repetir frases</button><button id="hqa">Contestar preguntas</button><button id="hes">Decirlo en inglés</button></div><div id="talk2"><h3 class="sec">Conversación</h3><p class="mute">Elige una situación y contesta en inglés. Te corrijo sobre la marcha.</p><div class="chips" id="sc"></div><div id="ch" aria-live="polite"></div>
+<form class="f" id="cf" hidden><input id="ci" aria-label="Tu respuesta en inglés" placeholder="Write in English" autocomplete="off"><button type="button" id="cm" hidden>Hablar</button><button class="go">Enviar</button></form></div></div></section>
 <nav aria-label="Secciones"><div class="wrap" id="nv"></div></nav>
 </main>
 
@@ -188,11 +190,12 @@ const weak=()=>Object.keys(P.done).filter(lesson).sort((a,b)=>(P.gram[a]??0)-(P.
 /* plan: lunes a sábado lección y un refuerzo; domingo examen */
 const DN=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
 const EAR=["o","Escucha","Diálogo, dictado y sonidos",5];
-const PL=w=>w==6?[["e","Examen de la semana","20 preguntas de lo último que has visto",10],EAR,["v","Repaso de vocabulario","Las 10 palabras que peor llevas",5]]:[["l","Lección nueva","10 palabras y un tema de gramática",10],EAR,w%2?["v","Repaso de vocabulario","Las 10 palabras que peor llevas",5]:["g","Refuerzo de gramática","Tu tema más flojo",5]];
+const SPK=["h","Hablar","Repetir, contestar y decir en inglés",5];
+const PL=w=>w==6?[["e","Examen de la semana","20 preguntas de lo último que has visto",10],EAR,SPK,["v","Repaso de vocabulario","Las 10 palabras que peor llevas",5]]:[["l","Lección nueva","10 palabras y un tema de gramática",10],EAR,SPK,w%2?["v","Repaso de vocabulario","Las 10 palabras que peor llevas",5]:["g","Refuerzo de gramática","Tu tema más flojo",5]];
 const half=()=>{const o=ls.g("half");return o&&o.date==day()?o:null};
 const did=(k,t)=>!!P.log[t]?.[k]||(k=="l"&&Object.values(P.done).includes(t));
 const dow=()=>(new Date().getDay()+6)%7;
-function tasks(){const t=day(),any=Object.keys(P.done).some(lesson);let a=PL(dow());if(!P.level)a=[["t","Test de nivel","Para empezar en el tema que te toca, no desde cero",5],PL(0)[0],EAR];else if(!any)a=[PL(0)[0],...a.filter(x=>x[0]!="e"&&x[0]!="l")];return a.map(([k,n,d,m])=>{const x=weak();if(k=="l"&&lesson(next()))d=lesson(next()).g.t;if(k=="g"&&x!=null)d=lesson(x).g.t;if(k=="o")d="Diálogo: "+window.DIALOGS[nextDlg()][0];return{k,n,d:did(k,t)&&k=="l"?"Hecha":d,m,ok:did(k,t),can:any||k=="l"||k=="t"||k=="o"}})}
+function tasks(){const t=day(),any=Object.keys(P.done).some(lesson);let a=PL(dow());if(!P.level)a=[["t","Test de nivel","Para empezar en el tema que te toca, no desde cero",5],PL(0)[0],EAR,SPK];else if(!any)a=[PL(0)[0],...a.filter(x=>x[0]!="e"&&x[0]!="l")];return a.map(([k,n,d,m])=>{const x=weak();if(k=="l"&&lesson(next()))d=lesson(next()).g.t;if(k=="g"&&x!=null)d=lesson(x).g.t;if(k=="o")d="Diálogo: "+window.DIALOGS[nextDlg()][0];return{k,n,d:did(k,t)&&k=="l"?"Hecha":d,m,ok:did(k,t),can:any||k=="l"||k=="t"||k=="o"||k=="h"}})}
 /* escucha */
 const nextDlg=()=>{const D=window.DIALOGS;let i=D.findIndex((_,j)=>!P.heard[j]);return i<0?D.map((_,j)=>j).sort((a,b)=>P.heard[a].pct-P.heard[b].pct||(P.heard[a].d<P.heard[b].d?-1:1))[0]:i};
 const dictQ=n=>mix(window.DICT).slice(0,n).map(([a,es])=>({k:"dict",h:"Dictado: escribe lo que oyes",aud:a,p:"Dictado: "+es,a,x:es}));
@@ -202,10 +205,32 @@ function ear(mode,di){const i=di??nextDlg(),base={kind:"o",n:null,i:0,res:{},gr:
  const dl=()=>[{k:"dlg",h:window.DIALOGS[i][0],d:i},...window.DIALOGS[i][2].map(q=>({k:"pick",h:"Sobre el diálogo",p:q[0],o:mix(q[1]),a:q[1][0],x:q[2],d:i,once:1})),{k:"script",h:"Ahora con el texto",d:i}];
  if(mode=="dict")return{...base,q:dictQ(8)};if(mode=="sound")return{...base,q:[...pairQ(6),...numQ(6)]};if(mode=="dlg")return{...base,dl:i,q:dl()};
  return{...base,dl:i,q:[...dl(),...dictQ(3),...pairQ(2),...numQ(2)]}}
-function ears(){const n=nextDlg();$("eh").textContent=window.DIALOGS[n][0];$("el").innerHTML=window.DIALOGS.map((d,i)=>`<li><button class="row" data-e="${i}"><span class="dot ${P.heard[i]?"d":""}">${P.heard[i]?"✓":i+1}</span><span><b>${E(d[0])}</b><small>${P.heard[i]?"Última vez: "+P.heard[i].pct+" %":"Sin escuchar"}</small></span></button></li>`).join("");$("talkbox").hidden=SOLO;$("noaud").hidden=canTalk()}
+function ears(){const n=nextDlg();$("eh").textContent=window.DIALOGS[n][0];$("el").innerHTML=window.DIALOGS.map((d,i)=>`<li><button class="row" data-e="${i}"><span class="dot ${P.heard[i]?"d":""}">${P.heard[i]?"✓":i+1}</span><span><b>${E(d[0])}</b><small>${P.heard[i]?"Última vez: "+P.heard[i].pct+" %":"Sin escuchar"}</small></span></button></li>`).join("");$("noaud").hidden=canTalk()}
 $("ego").onclick=()=>{if(ready)play(ear())};$("edi").onclick=()=>{if(ready)play(ear("dict"))};$("eso").onclick=()=>{if(ready)play(ear("sound"))};
 $("el").onclick=e=>{const b=e.target.closest("[data-e]");if(b&&ready)play(ear("dlg",+b.dataset.e))};
-$("tk").onclick=()=>{go("hablar");scrollTo(0,0)};
+
+/* speaking */
+const spRep=n=>mix(window.DICT).slice(0,n).map(([a,es])=>({k:"sp",m:"rep",h:"Escucha y repite",p:a,a,es}));
+const spQA=n=>mix(window.QA).slice(0,n).map(([q,a,es])=>({k:"sp",m:"qa",h:"Contesta en voz alta, con tus datos",p:q,a,es}));
+const spES=n=>mix(window.DICT).slice(0,n).map(([a,es])=>({k:"sp",m:"es",h:"Dilo en inglés",p:es,a,es}));
+function speak(mode){const q=mode=="rep"?spRep(8):mode=="qa"?spQA(6):mode=="es"?spES(8):[...spRep(4),...spQA(3),...spES(3)];return{kind:"h",n:null,i:0,res:{},gr:{},fails:[],good:0,tot:0,date:day(),id:"s"+Date.now(),q}}
+$("hgo").onclick=()=>{if(ready)play(speak())};$("hrep").onclick=()=>{if(ready)play(speak("rep"))};$("hqa").onclick=()=>{if(ready)play(speak("qa"))};$("hes").onclick=()=>{if(ready)play(speak("es"))};
+const match=(a,t)=>{const h=norm(t).split(" ");return norm(a).split(" ").map(w=>[w,h.includes(w)])};
+let rec=null;
+function stopRec(){try{if(rec&&rec.state!="inactive")rec.stop()}catch{}}
+async function record(done){try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());done(URL.createObjectURL(new Blob(ch,{type:rec.mimeType})))};rec.start();setTimeout(stopRec,10000);return true}catch{return false}}
+function sayItem(it,h){const Q=$("q"),canRec=!!(navigator.mediaDevices?.getUserMedia&&window.MediaRecorder);
+ Q.innerHTML=h+`<p class="say" ${it.m=="es"?"":'lang="en"'}>${E(it.p)}</p>${it.m=="es"?"":aud(it.p)}${it.m=="qa"?`<p class="mute">${E(it.es)}</p>`:""}
+ <div class="chips" style="margin:0">${noMic?"":'<button id="mic">Hablar</button>'}${canRec?'<button id="recb">Grabarme</button>':""}<button id="sol">Ver ${it.m=="qa"?"un ejemplo":"la respuesta"}</button></div>
+ <audio id="pl" controls hidden></audio><p id="sm" class="mute" aria-live="polite">${noMic?"Dilo en voz alta. Puedes grabarte y escucharte, o dictarlo con el micrófono del teclado aquí abajo.":"Toca «Hablar» y dilo."}</p>
+ <form id="tf"><input class="big" id="ti" lang="en" autocomplete="off" placeholder="Opcional: dicta o escribe" aria-label="Lo que has dicho"></form><div id="ans2" hidden><p class="say" lang="en" style="font-size:20px">${E(it.a)}</p>${it.m=="rep"?`<p class="mute">${E(it.es)}</p>`:""}${aud(it.a)}</div>`;
+ const show2=()=>{$("ans2").hidden=false};$("sol").onclick=show2;
+ const check=t=>{if(!$("sm"))return;if(it.m=="qa"){$("sm").textContent=`He entendido: «${t}». Compáralo con el ejemplo.`;show2();return}const m=match(it.a,t),pct=m.filter(x=>x[1]).length/m.length;$("sm").innerHTML=`He entendido: «${E(t)}».<br>${m.map(([w,ok])=>ok?E(w):`<s>${E(w)}</s>`).join(" ")}<br>${pct>.85?"Se te entiende muy bien.":pct>.6?"Casi. Repite lo tachado.":"Escúchalo más lento y prueba otra vez."}`;show2()};
+ $("tf").onsubmit=e=>{e.preventDefault();const v=$("ti").value.trim();if(v)check(v)};$("ti").onchange=()=>$("tf").requestSubmit();
+ if($("mic"))$("mic").onclick=()=>{hush();stopRec();$("sm").textContent="Te escucho…";listen(r=>{if(!$("sm"))return;if(!r){$("sm").textContent=noMic?"Aquí no puedo entender el micrófono. Grábate o usa el micrófono del teclado.":"No te he oído bien. Prueba otra vez.";if(noMic)$("mic")?.remove();return}check(it.m=="qa"?r[0]:r.reduce((a,b)=>match(it.a,b).filter(x=>x[1]).length>match(it.a,a).filter(x=>x[1]).length?b:a))})};
+ if($("recb"))$("recb").onclick=async()=>{const b=$("recb");if(rec&&rec.state=="recording")return stopRec();hush();const ok=await record(u=>{if(!$("pl"))return;$("pl").src=u;$("pl").hidden=false;b.textContent="Grabarme otra vez";$("sm").textContent="Escúchate y compáralo.";show2()});if(ok){b.textContent="Parar";$("sm").textContent="Grabando…"}else{b.remove();$("sm").textContent="Aquí no puedo usar el micrófono. Ábrela en el navegador del móvil."}};
+ foot('<button class="go" id="ok">Me ha salido</button><button id="ns">Me cuesta</button>');
+ const end1=ok=>{stopRec();if(!it.re){S.tot++;if(ok)S.good++}if(!ok&&!it.re){S.fails.push({p:it.p,a:it.a,v:"Me cuesta",x:""});S.q.push({...it,re:1})}step()};$("ok").onclick=()=>end1(true);$("ns").onclick=()=>end1(false)}
 
 /* test de nivel: 2 preguntas por tema (3 si hay empate), para tras dos temas seguidos sin superar */
 const LV=n=>n<4?"A1":n<10?"A1 alto":n<15?"A2":"A2 alto, cerca de B1";
@@ -215,7 +240,7 @@ function test(){S={kind:"t",q:[],saved:1};const T={l:0,ok:0,no:0,pass:[],miss:0,
   $("q").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>go(it.o[b.dataset.o]===it.a));$("ns").onclick=()=>go(false)};
  const fin=()=>{const lv=LV(T.pass.length);commit({id:"s"+Date.now(),n:null,date:day(),xp:0,res:{},fails:[],kind:"t",pass:T.pass,level:lv});$("pg").style.width="100%";const n=next(),l=lesson(n);
   $("q").innerHTML=`<div class="card res"><span>Tu nivel de partida, orientativo</span><strong>${lv}</strong><span class="es">${T.pass.length} de ${L.length} temas superados</span></div><div><h2 class="big2">${l?"Empiezas en: "+E(l.g.t):"Has superado todo el curso base"}</h2><p>${l?"Los temas superados quedan marcados. Los demás se quedan en tu plan, en orden. El vocabulario de los que te saltas saldrá en los repasos.":"Tus lecciones se crearán a medida, a partir de tu nivel."}</p></div><ul class="list">${L.map((x,i)=>`<li class="pd" style="grid-template-columns:minmax(0,1fr) auto"><span>${E(x.g.t)}</span><small class="${P.done[i]?"yes":""}">${P.done[i]?"Superado":"Por aprender"}</small></li>`).join("")}</ul>`;foot('<button class="go" id="ok">Ver mi plan</button>');$("ok").onclick=()=>{quit();go("plan");scrollTo(0,0)}};ask()}
-function run(k){if(k=="t")return test();if(k=="l"&&half())return play(half());if(k=="l"){const n=next();lesson(n)?play(sess(n)):make(n)}else if(k=="g"){const x=weak();if(x!=null)play(drill(+x))}else if(k=="e")play(exam());else if(k=="o")play(ear());else play(quick())}
+function run(k){if(k=="t")return test();if(k=="l"&&half())return play(half());if(k=="l"){const n=next();lesson(n)?play(sess(n)):make(n)}else if(k=="g"){const x=weak();if(x!=null)play(drill(+x))}else if(k=="e")play(exam());else if(k=="o")play(ear());else if(k=="h")play(speak());else play(quick())}
 const thtml=()=>tasks().map((x,i)=>`<li><button class="row" data-k="${x.k}" ${x.can?"":"disabled"}><span class="dot ${x.ok?"d":i?"":"t"}">${x.ok?"✓":""}</span><span><b>${x.n}</b><small>${x.can?E(x.d):"Se abre al acabar tu primera lección"}</small></span><small>${!P.level?i?"Después":"Primero":x.k=="o"?"Tu punto débil":i?"Para ir más rápido":"Imprescindible"}<br>${x.m} min</small></button></li>`).join("");
 const fmt=d=>d.toLocaleDateString("es-ES",{day:"numeric",month:"long"});
 $("rt").onclick=()=>{if(ready)test()};
@@ -228,7 +253,7 @@ function plan(){const w=dow();$("rt").textContent=P.level?`Nivel de partida: ${P
 /* jugar */
 const keep=()=>ls.s("s",S);
 function play(s){S=s;keep();$("app").hidden=true;$("play").hidden=false;show()}
-function quit(){hush();if(S&&S.kind=="l")ls.s("half",!S.saved&&S.i>0?S:null);S=null;keep();$("play").hidden=true;$("app").hidden=false;home();scrollTo(0,0)}
+function quit(){hush();stopRec();if(S&&S.kind=="l")ls.s("half",!S.saved&&S.i>0?S:null);S=null;keep();$("play").hidden=true;$("app").hidden=false;home();scrollTo(0,0)}
 $("x").onclick=quit;
 const foot=(h,c="")=>{$("foot").className=c;$("foot").innerHTML=h};
 const dbtn=i=>canTalk()?`<div class="chips" style="margin:0"><button data-dlg="${i}">${IC("a")}Oír diálogo</button><button data-dlg="${i}" data-slow="1">Más lento</button><button data-stop="1">Parar</button></div>`:"";
@@ -251,6 +276,7 @@ function show(){hush();const s=S,it=s.q[s.i];if(!it){$("pn").textContent="";retu
   foot('<button class="go" id="ok">Comprobar</button>');dr();$("bank").onclick=e=>{const b=e.target.closest("[data-b]");if(b){u.push(+b.dataset.b);dr()}};$("ans").onclick=e=>{const b=e.target.closest("[data-u]");if(b){u.splice(u.indexOf(+b.dataset.u),1);dr()}};
   $("ok").onclick=()=>{const v=u.map(i=>it.t[i]).join(" ");$("bank").onclick=$("ans").onclick=null;judge(it,same(v,it.a),v)}}
  else if(it.k=="type"){Q.innerHTML=h+`<div style="font-size:48px;line-height:1.1" aria-hidden="true">${E(it.e)}</div><p class="say">${E(it.p)}</p><form id="tf"><input class="big" id="ti" lang="en" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Tu respuesta"></form>`;foot('<button class="go" id="ok">Comprobar</button><button id="ns">No lo sé</button>');const f=()=>{const v=$("ti").value.trim();if(v){$("ti").disabled=true;$("tf").onsubmit=e=>e.preventDefault();judge(it,same(v,it.a),v)}};$("ok").onclick=f;$("tf").onsubmit=e=>{e.preventDefault();f()};$("ns").onclick=()=>{$("tf").onsubmit=e=>e.preventDefault();judge(it,false,"—")};$("ti").focus({preventScroll:true})}
+ else if(it.k=="sp")sayItem(it,h);
  else if(it.k=="say"){Q.innerHTML=h+`<p class="say" lang="en">${E(it.p)}</p>`+aud(it.p)+'<p class="mute" id="sm">Escúchala y repítela dos veces, sin prisa y marcando bien el final de cada palabra.</p>';
   foot((noMic?"":'<button id="mic">Grabarme</button>')+'<button class="go" id="ok">Ya la he dicho</button>');$("ok").onclick=step;if(!noMic)$("mic").onclick=()=>{$("sm").textContent="Te escucho…";listen(r=>{if(!$("sm"))return;if(!r){$("sm").textContent=noMic?"Aquí no puedo usar el micrófono. Dila en voz alta y sigue.":"No te he oído bien. Prueba otra vez.";if(noMic)$("mic")?.remove();return}const g=norm(it.p).split(" "),best=Math.max(...r.map(t=>{const h=norm(t).split(" ");return g.filter(w=>h.includes(w)).length/g.length}));$("sm").textContent=`He entendido: «${r[0]}». ${best>.85?"Se te entiende perfecto.":best>.6?"Casi. Fíjate en lo que falta y repite.":"Escúchala más lento y prueba otra vez."}`})}}}
 function judge(it,ok,v){const s=S,sol=it.a.split("|")[0];if(!it.re){s.tot++;if(ok)s.good++}
@@ -316,8 +342,8 @@ async function turn(){if(!ai){$("cf").hidden=true;$("ch").innerHTML='<p class="n
 $("cf").onsubmit=e=>{e.preventDefault();const v=$("ci").value.trim();if(!v||cb)return;$("ci").value="";const d=document.createElement("div");d.className="msg me";d.textContent=v;$("ch").append(d);C.m.push({role:"user",content:v});turn()};
 $("cm").onclick=()=>{$("ci").placeholder="Te escucho…";listen(r=>{$("ci").placeholder="Write in English";if(r)$("ci").value=r[0];if(noMic)$("cm").hidden=true})};
 
-const T={hoy:"Hoy",plan:"Plan",escucha:"Escucha",palabras:"Vocabulario",gramatica:"Gramática",dudas:"Dudas"};
-function go(t){tab=t;for(const k of[...Object.keys(T),"hablar"])$(k).hidden=k!=t;$("nv").innerHTML='<span class="brand">Inglés diario</span>'+Object.entries(T).map(([k,v])=>`<button data-t="${k}" aria-current="${k==(t=="hablar"?"escucha":t)}">${IC(k)}<span>${v}</span></button>`).join("");({hoy:home,plan,escucha:ears,dudas:doubts,palabras:words,gramatica:grams,hablar(){}})[t]()}
+const T={hoy:"Hoy",plan:"Plan",escucha:"Escucha",hablar:"Hablar",palabras:"Palabras",gramatica:"Gramática",dudas:"Dudas"};
+function go(t){tab=t;for(const k of Object.keys(T))$(k).hidden=k!=t;$("nv").innerHTML='<span class="brand">Inglés diario</span>'+Object.entries(T).map(([k,v])=>`<button data-t="${k}" aria-current="${k==t}">${IC(k)}<span>${v}</span></button>`).join("");({hoy:home,plan,escucha:ears,dudas:doubts,palabras:words,gramatica:grams,hablar(){$("talk2").hidden=SOLO}})[t]()}
 $("nv").onclick=e=>{const b=e.target.closest("[data-t]");if(b){go(b.dataset.t);scrollTo(0,0)}};
 const SOLO=!window.claude?.use;if(SOLO){$("de").hidden=false;$("di").placeholder="Palabra en inglés";$("db2").textContent="Guardar";$("df").style.flexWrap="wrap"}
 go("hoy");
